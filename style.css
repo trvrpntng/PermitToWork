@@ -97,3 +97,189 @@ a:focus-visible { outline: 3px solid #387557; outline-offset: 4px; }
   .options { padding-block: .25rem; }
 }
 .preview-panel fieldset { margin: 0; max-width: 36rem; }
+
+/* New permit form */
+.permit-page * {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.permit-page {
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#f5f6f8;
+    padding:30px;
+    color:#333;
+}
+
+.permit-page .container {
+    max-width:1400px;
+    margin:auto;
+}
+
+.permit-page header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.permit-page h1 {
+    color:#111;
+}
+
+.permit-page .card {
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+.permit-page .card h2 {
+    margin-bottom:15px;
+    border-bottom:3px solid #000;
+    padding-bottom:8px;
+}
+
+.permit-page .grid-2 {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.permit-page .grid-3 {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:15px;
+}
+
+.permit-page .grid-4 {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.permit-page .form-group {
+    display:flex;
+    flex-direction:column;
+}
+
+.permit-page label {
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.permit-page input,
+.permit-page textarea,
+.permit-page select {
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    width:100%;
+}
+
+.permit-page textarea {
+    resize:vertical;
+}
+
+.permit-page .checkbox-group {
+    display:grid;
+    gap:10px;
+}
+
+.permit-page .warning-banner {
+    margin-top:20px;
+    background:#d91e18;
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    padding:15px;
+}
+
+.permit-page .success-banner {
+    margin-top:10px;
+    background:#15aa46;
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    padding:15px;
+}
+
+.permit-page .inline-radio {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.permit-page .hazard-table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.permit-page .hazard-table th {
+    background:#444;
+    color:white;
+    padding:12px;
+}
+
+.permit-page .hazard-table td {
+    border:1px solid #d0d0d0;
+    padding:10px;
+    vertical-align:top;
+}
+
+.permit-page .hazard-table textarea {
+    width:100%;
+    min-height:60px;
+}
+
+.permit-page .verification-box {
+    background:#f28ea1;
+    padding:20px;
+    display:grid;
+    gap:10px;
+}
+
+.permit-page .ppe-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.permit-page input[type="checkbox"],
+.permit-page input[type="radio"] {
+    width:auto;
+    margin-right:8px;
+}
+
+@media(max-width:900px){
+
+    .permit-page .grid-2,
+.permit-page .grid-3,
+.permit-page .grid-4 {
+        grid-template-columns:1fr;
+    }
+
+    .permit-page .ppe-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .permit-page header {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+}
+.permit-page header { padding: 0 0 1rem; }
+.permit-page h1 { max-width: none; font-size: clamp(2rem, 5vw, 3.8rem); }
+.permit-page h2 { font-size: clamp(1.25rem, 3vw, 1.7rem); }
+.permit-page input, .permit-page textarea { font: inherit; min-width: 0; }
+.permit-page .inline-radio { flex-wrap: wrap; }
+.permit-page .preview-note { margin: .5rem 0 1rem; }
+.permit-page:has(#rams-approved:checked) .warning-banner { display: none; }
+@media (max-width: 600px) {
+    .permit-page { padding: 12px; }
+    .permit-page .card { padding: 14px; }
+}
