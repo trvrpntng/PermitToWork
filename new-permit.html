@@ -1,17 +1,280 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New permit form | Shiftbook</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Work Permit</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header><strong>Shiftbook</strong><span>Control of work</span></header>
-  <main class="workspace">
+<body class="permit-page">
+
+<div class="container">
     <a href="dashboard.html">Back to dashboard</a>
-    <h1>New permit form</h1>
-    <section class="preview-panel" aria-label="New permit form preview"><fieldset disabled><legend>Permit details</legend><label for="job">Job description</label><input id="job"><label for="location">Work location</label><input id="location"></fieldset><p>Form preview. Saving and issuing will be added in a later step.</p></section>
-  </main>
+    <p class="preview-note">Training preview. Entries are not saved or issued.</p>
+
+    <header>
+        <h1>Safe Work Permit</h1>
+        <div class="permit-number">
+            <label for="permit-number">Permit No:</label>
+            <input type="text" id="permit-number" placeholder="e.g. 1234">
+        </div>
+    </header>
+
+    <!-- PERMIT DETAILS -->
+
+    <section class="card">
+        <h2>Permit Details</h2>
+
+        <div class="grid-4">
+            <div class="form-group">
+                <label for="permit-issuer">Permit Issuer</label>
+                <input id="permit-issuer" type="text">
+            </div>
+
+            <div class="form-group">
+                <label for="date-issued">Date Issued</label>
+                <input id="date-issued" type="date">
+            </div>
+
+            <div class="form-group">
+                <label for="issue-time">Issue Time</label>
+                <input id="issue-time" type="time">
+            </div>
+
+            <div class="form-group">
+                <label for="expiry-time">Expiry Time</label>
+                <input id="expiry-time" type="time">
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="form-group">
+                <label for="permit-issued-to">Permit Issued To</label>
+                <input id="permit-issued-to" type="text">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input id="department" type="text">
+            </div>
+
+            <div class="form-group">
+                <label for="induction-expiry">Induction Expiry</label>
+                <input id="induction-expiry" type="date">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ACTIVITY DETAILS -->
+
+    <section class="card">
+        <h2>Activity Details</h2>
+
+        <div class="grid-2">
+
+            <div class="form-group">
+                <label for="location-area-code">Location Area Code</label>
+                <input id="location-area-code" type="text">
+            </div>
+
+            <div class="form-group">
+                <label for="location-description">Location Description</label>
+                <input id="location-description" type="text">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="plant-equipment-available">Plant / Equipment Available</label>
+            <textarea id="plant-equipment-available" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="description-of-work">Description of Work</label>
+            <textarea id="description-of-work" rows="5"></textarea>
+        </div>
+
+    </section>
+
+    <!-- RAMS -->
+
+    <section class="card">
+
+        <h2>Hazard Identification & Risk Assessment</h2>
+
+        <div class="checkbox-group">
+            <label><input type="checkbox"> Safe Work Procedure Used</label>
+            <label><input type="radio" name="rams" id="rams-approved"> Approved RAMS Provided</label>
+            <label><input type="radio" name="rams"> No RAMS Provided</label>
+            <label><input type="checkbox"> Subcontractor Employed</label>
+        </div>
+
+        <div class="warning-banner">
+            NO RAMS - STOP - Contact Departmental Manager
+        </div>
+
+        <p>Confirm whether a FOHEX374 Fire / Explosion Protection Systems Isolation Permit is required.</p>
+
+    </section>
+
+    <!-- FIRE SYSTEM -->
+
+    <section class="card">
+
+        <h2>Fire System Check</h2>
+
+        <div class="inline-radio">
+            <label>Work on EGGER Fire System?</label>
+
+            <label>
+                <input type="radio" name="fire">
+                Yes
+            </label>
+
+            <label>
+                <input type="radio" name="fire">
+                No
+            </label>
+        </div>
+
+    </section>
+
+    <!-- HAZARDS -->
+
+    <section class="card">
+
+        <h2>Hazard Identification</h2>
+
+        <table class="hazard-table">
+
+            <thead>
+                <tr>
+                    <th>Hazard</th>
+                    <th>Control Measures</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Mechanical</td>
+                    <td><textarea aria-label="Mechanical control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Electricity</td>
+                    <td><textarea aria-label="Electricity control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Work at Height</td>
+                    <td><textarea aria-label="Work at Height control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Fire / Explosion</td>
+                    <td><textarea aria-label="Fire / Explosion control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Chemical</td>
+                    <td><textarea aria-label="Chemical control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Dust / Asbestos</td>
+                    <td><textarea aria-label="Dust / Asbestos control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Handling / Lifting</td>
+                    <td><textarea aria-label="Handling / Lifting control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Transport</td>
+                    <td><textarea aria-label="Transport control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Zoned Area</td>
+                    <td><textarea aria-label="Zoned Area control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Lone Worker</td>
+                    <td><textarea aria-label="Lone Worker control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Environmental</td>
+                    <td><textarea aria-label="Environmental control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Biological</td>
+                    <td><textarea aria-label="Biological control measures"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Radiation</td>
+                    <td><textarea aria-label="Radiation control measures"></textarea></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- ADDITIONAL NOTES -->
+
+    <section class="card">
+
+        <h2>Additional Precautions</h2>
+
+        <textarea aria-label="Additional precautions" rows="5"></textarea>
+
+    </section>
+
+    <!-- VERIFICATION -->
+
+    <section class="card">
+
+        <h2>Verification Checks</h2>
+
+        <div class="verification-box">
+
+            <label>
+                <input type="checkbox">
+                All hazard controls implemented
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Operatives briefed
+            </label>
+
+            <label>
+                <input type="checkbox">
+                PPE worn as required
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Emergency procedures understood
+            </label>
+
+        </div>
+
+    </section>
+
+    <!-- PPE -->
+
+    <section class="card">
+
+        <h2>PPE Requirements</h2>
+
+        <div class="ppe-grid">
+
+            <label><input type="checkbox"> Safety Helmet</label>
+            <label><input type="checkbox"> Dust Mask</label>
+            <label><input type="checkbox"> PVC Suit</label>
+            <label><input type="checkbox"> Ear Protection</label>
+
+        </div>
+
+    </section>
+
+</div>
+
 </body>
 </html>
