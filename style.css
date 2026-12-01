@@ -62,11 +62,38 @@ a { color: #175b4d; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid #387557; outline-offset: 4px; }
 .workspace { display: block; box-shadow: none; }
 .workspace h1 { max-width: none; font-size: clamp(2.4rem, 5vw, 4rem); margin: 1.25rem 0 2rem; }
-.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(23rem, 100%), 1fr)); gap: 1rem; }
-.options a, .preview-panel { display: block; padding: clamp(1.5rem, 3vw, 2.5rem); background: white; border: 1px solid #bdcbc3; }
-.options a { text-decoration: none; border-top: .3rem solid #668e76; }
-.options a:hover, .options a:focus-visible { background: #f9fdf8; border-color: #3d7158; }
-.options strong, .options span { display: block; }
-.options strong { font-size: 1.45rem; }
-.options span { margin-top: .35rem; color: #495e56; }
+.workspace:has(> .options) {
+  --inset: clamp(1.6rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-areas: "back menu" "title menu";
+  grid-template-rows: auto 1fr;
+  background: #163e38;
+  box-shadow: 0 1rem 3rem #16352d12;
+}
+.workspace:has(> .options) > a {
+  grid-area: back;
+  border-top: .4rem solid #acd387;
+  padding: 1.5rem var(--inset) 0;
+  color: #deebe3;
+}
+.workspace:has(> .options) > a:focus-visible { outline-color: #acd387; outline-offset: -4px; }
+.workspace:has(> .options) h1 {
+  grid-area: title;
+  align-self: center;
+  margin: 0;
+  padding: var(--inset);
+  color: white;
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+}
+.options { grid-area: menu; display: grid; padding: 1rem var(--inset); background: white; }
+.options a { display: grid; align-content: center; padding: 1.25rem 0; text-decoration: none; }
+.options a + a { border-top: 1px solid #bdcbc3; }
+.options strong { font-size: 1.35rem; }
+.options span { margin-top: .15rem; color: #495e56; }
+.options a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.preview-panel { display: block; padding: clamp(1.5rem, 3vw, 2.5rem); background: white; border: 1px solid #bdcbc3; }
+@media (max-width: 44rem) {
+  .workspace:has(> .options) { grid-template-areas: "back" "title" "menu"; grid-template-rows: auto; }
+  .options { padding-block: .25rem; }
+}
 .preview-panel fieldset { margin: 0; max-width: 36rem; }
