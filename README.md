@@ -1,5 +1,3 @@
 # PermitToWork
 
-Stage 1 of the Shiftbook permit-to-work interface is a responsive landing page with a visual sign-in form. Its controls are disabled. It does not collect credentials or authenticate users.
-
-Open `index.html` in a browser to preview the page. To host it, place `index.html` and `style.css` together in your static web directory. No installation or build step is required.
+Open `index.html` and select **Preview dashboard** to explore the four permit and induction options. This responsive HTML and CSS prototype uses relative links and runs directly in a browser or on GitHub Pages. The destination pages are previews. Sign-in, submission and live data are disabled.

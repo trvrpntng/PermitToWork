@@ -55,3 +55,18 @@ button { border: 0; background: #516b63; color: white; font-weight: 650; }
   main { grid-template-columns: 1fr; margin: 1.5rem auto; }
   h1 { max-width: none; }
 }
+
+
+.preview-link { display: inline-block; margin-top: 1rem; }
+a { color: #175b4d; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #387557; outline-offset: 4px; }
+.workspace { display: block; box-shadow: none; }
+.workspace h1 { max-width: none; font-size: clamp(2.4rem, 5vw, 4rem); margin: 1.25rem 0 2rem; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(23rem, 100%), 1fr)); gap: 1rem; }
+.options a, .preview-panel { display: block; padding: clamp(1.5rem, 3vw, 2.5rem); background: white; border: 1px solid #bdcbc3; }
+.options a { text-decoration: none; border-top: .3rem solid #668e76; }
+.options a:hover, .options a:focus-visible { background: #f9fdf8; border-color: #3d7158; }
+.options strong, .options span { display: block; }
+.options strong { font-size: 1.45rem; }
+.options span { margin-top: .35rem; color: #495e56; }
+.preview-panel fieldset { margin: 0; max-width: 36rem; }
