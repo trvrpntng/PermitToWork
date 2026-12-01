@@ -34,9 +34,7 @@ function modal(title,inner,submit){
 $('dismiss').onclick=()=>$('dialog').close();
 const submitButton=label=>'<div class="foot"><button class="primary" type="submit">'+text(label)+'</button></div>';
 function showLogin(){
- if($('dialog').open)$('dialog').close();$('account').replaceChildren();current=null;requestSequence++;
- $('main').innerHTML='<div class="login"><section class="identity"><div class="kicker">Control of work</div><h1>Permit desk</h1><p>Use this training workspace to practise permit issue, acceptance and handback.</p></section><section class="login-form"><h2>Sign in</h2><form id="login" class="stack">'+input('username','Username','text',true,'autocomplete="username" autocapitalize="none"')+input('password','Password','password',true,'autocomplete="current-password"')+'<button class="primary" type="submit">Sign in</button></form></section></div>';
- $('login').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{await api('login',Object.fromEntries(new FormData(f)));await init();}catch(x){err(f,x);}finally{b.disabled=false;}};
+ window.location.replace('/');
 }
 async function init(){
  try{user=(await api('me')).user;if(!user){showLogin();return;}$('account').innerHTML='<span class="who">'+text(user.name)+' · '+text(user.role)+'</span><button id="signout" class="textbutton">Sign out</button>';
