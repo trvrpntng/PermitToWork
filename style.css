@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #eff3f0;
+  color: #193a35;
+  font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.15rem clamp(1.25rem, 6vw, 6rem);
+  border-bottom: 1px solid #bdcbc3;
+}
+
+header strong { font-size: 1.4rem; letter-spacing: -.04em; }
+header span { padding-left: 1rem; border-left: 1px solid #a6b6ad; }
+
+main {
+  width: min(68rem, 90%);
+  margin: clamp(2rem, 10vh, 7rem) auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  box-shadow: 0 1rem 3rem #16352d12;
+}
+
+.intro, .card { padding: clamp(1.6rem, 5vw, 4.5rem); }
+.intro {
+  display: grid;
+  align-content: center;
+  background: #163e38;
+  color: #fff;
+  border-top: .4rem solid #acd387;
+}
+
+h1, h2, p { margin: 0; }
+h1 { max-width: 8ch; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.055em; }
+.intro p { margin-top: 1.5rem; max-width: 32ch; color: #deebe3; }
+.card { background: white; }
+h2 { font-size: 2rem; letter-spacing: -.04em; }
+.card p { color: #54665f; }
+fieldset { padding: 0; margin: 1.75rem 0 0; border: 0; min-width: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+input, button { width: 100%; border-radius: .35rem; font: inherit; padding: .7rem .9rem; }
+input { margin-bottom: 1rem; border: 1px solid #aab8b1; background: #f5f7f5; }
+button { border: 0; background: #516b63; color: white; font-weight: 650; }
+:disabled { cursor: not-allowed; }
+
+@media (max-width: 44rem) {
+  main { grid-template-columns: 1fr; margin: 1.5rem auto; }
+  h1 { max-width: none; }
+}
