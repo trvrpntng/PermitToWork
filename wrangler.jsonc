@@ -1,0 +1,7 @@
+{
+  "name":"permit-desk-training",
+  "main":"src/worker.js",
+  "compatibility_date":"2025-10-01",
+  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":true},
+  "d1_databases":[{"binding":"DB","database_name":"permit-desk-training","database_id":"REPLACE_WITH_YOUR_D1_DATABASE_ID","migrations_dir":"migrations"}]
+}

@@ -1,0 +1,5 @@
+.local/
+.wrangler/
+node_modules/
+accounts.sql
+.dev.vars*
